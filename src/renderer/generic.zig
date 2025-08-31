@@ -2187,6 +2187,7 @@ pub fn Renderer(comptime GraphicsAPI: type) type {
         fn updateCustomShaderUniforms(self: *Self) !void {
             // We only need to do this if we have custom shaders.
             if (!self.has_custom_shaders) return;
+            if (!self.focused) return;
 
             const now = try std.time.Instant.now();
             defer self.last_frame_time = now;
